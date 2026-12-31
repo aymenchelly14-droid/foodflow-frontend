@@ -1,4 +1,4 @@
-import { useLocation, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { formaterPrix } from '../utils/format.js'
 
 const libellesModeService = {
@@ -16,6 +16,7 @@ const libellesModePaiement = {
 export default function CommandeDetailPage() {
   const { id } = useParams()
   const { state } = useLocation()
+  const navigate = useNavigate()
   const commande = state?.commande
 
   if (!commande) {
@@ -35,6 +36,7 @@ export default function CommandeDetailPage() {
           Statut : {commande.statut} ·{' '}
           {libellesModeService[commande.modeService] ?? commande.modeService} ·{' '}
           {libellesModePaiement[commande.modePaiement] ?? commande.modePaiement}
+          {commande.payee ? ' · Payée' : ' · À régler'}
         </p>
       </header>
 
@@ -69,6 +71,18 @@ export default function CommandeDetailPage() {
         <p className="prix">
           Total TTC : {formaterPrix(commande.totalTtc, commande.devise)}
         </p>
+
+        {!commande.payee && (
+          <div className="actions" style={{ marginTop: 16 }}>
+            <button
+              type="button"
+              className="bouton bouton--principal"
+              onClick={() => navigate(`/commandes/${commande.id}/paiement`, { state: { commande } })}
+            >
+              Payer cette commande
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

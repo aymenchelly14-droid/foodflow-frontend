@@ -2,11 +2,13 @@ import { useState } from 'react'
 import PlatsGerant from './PlatsGerant.jsx'
 import CategoriesGerant from './CategoriesGerant.jsx'
 import ConfigurationGerant from './ConfigurationGerant.jsx'
+import TableauDeBordGerant from './TableauDeBordGerant.jsx'
 
 const onglets = [
   { id: 'plats', libelle: 'Plats' },
   { id: 'categories', libelle: 'Catégories' },
   { id: 'configuration', libelle: 'Configuration' },
+  { id: 'tableau', libelle: 'Tableau de bord' },
 ]
 
 export default function GerantPage() {
@@ -18,7 +20,7 @@ export default function GerantPage() {
         <p className="surtitre">Espace gérant</p>
         <h1>Gestion du restaurant</h1>
         <p className="texte-secondaire">
-          Menu, catégories et paramètres, appliqués immédiatement.
+          Menu, catégories, paramètres et activité du jour, appliqués immédiatement.
         </p>
       </header>
 
@@ -40,6 +42,7 @@ export default function GerantPage() {
       {ongletActif === 'plats' && <PlatsGerant />}
       {ongletActif === 'categories' && <CategoriesGerant />}
       {ongletActif === 'configuration' && <ConfigurationGerant />}
+      {ongletActif === 'tableau' && <TableauDeBordGerant />}
     </div>
   )
 }

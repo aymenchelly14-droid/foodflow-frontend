@@ -42,4 +42,16 @@ export const api = {
   mesCommandes: (token) => requete('/api/commandes/mes-commandes', { token }),
   recommanderCommande: (token, id) =>
     requete(`/api/commandes/${id}/recommander`, { methode: 'POST', token }),
+  // Paiement (BF-07)
+payerCommande: (token, id, donnees) =>
+  requete(`/api/commandes/${id}/paiement`, { methode: 'POST', corps: donnees, token }),
+
+// Statuts (BF-08, BF-09, BF-10)
+commandesParStatut: (token, statut) =>
+  requete(`/api/commandes/par-statut?statut=${statut}`, { token }),
+changerStatutCommande: (token, id, cible) =>
+  requete(`/api/commandes/${id}/statut?cible=${cible}`, { methode: 'POST', token }),
+
+// Tableau de bord (BF-13)
+tableauDeBord: (token) => requete('/api/gerant/tableau-de-bord', { token }),
 }

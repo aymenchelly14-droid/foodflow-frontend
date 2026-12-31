@@ -7,19 +7,9 @@ import MenuPage from './pages/MenuPage.jsx'
 import PanierPage from './pages/PanierPage.jsx'
 import CommandesPage from './pages/CommandesPage.jsx'
 import CommandeDetailPage from './pages/CommandeDetailPage.jsx'
+import PaiementPage from './pages/PaiementPage.jsx'
+import CuisinePage from './pages/CuisinePage.jsx'
 import GerantPage from './pages/gerant/GerantPage.jsx'
-
-function CuisineEnAttente() {
-  return (
-    <div className="page">
-      <header className="page__entete">
-        <p className="surtitre">Espace cuisinier</p>
-        <h1>Bientôt disponible</h1>
-        <p className="texte-secondaire">La préparation des commandes sera ajoutée au Sprint 3.</p>
-      </header>
-    </div>
-  )
-}
 
 export default function App() {
   return (
@@ -67,6 +57,15 @@ export default function App() {
         />
 
         <Route
+          path="/commandes/:id/paiement"
+          element={
+            <RouteProtegee roles={['CLIENT', 'GERANT']}>
+              <PaiementPage />
+            </RouteProtegee>
+          }
+        />
+
+        <Route
           path="/gerant"
           element={
             <RouteProtegee roles={['GERANT']}>
@@ -79,7 +78,7 @@ export default function App() {
           path="/cuisine"
           element={
             <RouteProtegee roles={['CUISINIER']}>
-              <CuisineEnAttente />
+              <CuisinePage />
             </RouteProtegee>
           }
         />
